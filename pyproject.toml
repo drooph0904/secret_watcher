@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "open-source-secret-watcher"
-version = "0.1.0"
+version = "0.1.1"
 description = "Defensive-security / responsible-disclosure platform that scans public GitHub repos for exposed secrets."
 readme = "README.md"
 requires-python = ">=3.12"

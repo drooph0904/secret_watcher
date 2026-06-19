@@ -33,9 +33,14 @@ from .context import AppContext, build_context
 app = typer.Typer(
     add_completion=False,
     help=(
-        "Defensive-security secret scanner for PUBLIC repositories. "
-        "Detects, classifies, and reports potentially exposed secrets for "
-        "responsible disclosure. Never uses, tests, or stores raw credentials."
+        "Open Source Secret Watcher — two tools in one:\n\n"
+        "[bold]1. Pre-commit guard[/bold] (secretwatch guard)\n"
+        "   Scans staged files before every git commit and blocks leaks before they happen.\n"
+        "   Works in any repo, any language. Install once per repo:\n\n"
+        "     secretwatch guard install\n\n"
+        "[bold]2. Public repo scanner[/bold] (secretwatch discover / scan)\n"
+        "   Discovers public GitHub repos and scans them for exposed secrets\n"
+        "   for responsible disclosure. Never stores or uses raw credentials."
     ),
 )
 console = Console()
