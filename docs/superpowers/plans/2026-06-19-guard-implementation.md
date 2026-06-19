@@ -413,11 +413,11 @@ detector = SecretDetector()
 
 # Real-looking secrets that MUST be detected
 POSITIVES = [
-    ("STRIPE_TEST_KEY_PLACEHOLDER", "stripe"),
+    ("<STRIPE-TEST-KEY>", "stripe"),
     ("AKIAIOSFODNN7EXAMPLE123456789012", "aws"),
     ("sk-proj-abcdefghijklmnopqrstuvwxyz1234567890ABCDEF", "openai"),
     ("ghp_abcdefghijklmnopqrstuvwxyz123456789", "github"),
-    ("SLACK_TEST_TOKEN_PLACEHOLDER", "slack"),
+    ("<SLACK-TEST-TOKEN>", "slack"),
 ]
 
 # Obvious fakes that must NOT be detected
@@ -447,7 +447,7 @@ def test_ignores_fakes(value):
 
 
 def test_finding_has_masked_preview():
-    line = "STRIPE_KEY=STRIPE_TEST_KEY_PLACEHOLDER"
+    line = "STRIPE_KEY=<STRIPE-TEST-KEY>"
     findings = detector.scan(".env", [(1, line)])
     assert findings
     assert "sk_live" in findings[0].masked_preview
@@ -456,13 +456,13 @@ def test_finding_has_masked_preview():
 
 
 def test_finding_severity_critical_for_stripe():
-    line = "KEY=STRIPE_TEST_KEY_PLACEHOLDER"
+    line = "KEY=<STRIPE-TEST-KEY>"
     findings = detector.scan(".env", [(1, line)])
     assert findings[0].severity in (Severity.CRITICAL, Severity.HIGH)
 
 
 def test_remediate_returns_remediation():
-    line = "KEY=STRIPE_TEST_KEY_PLACEHOLDER"
+    line = "KEY=<STRIPE-TEST-KEY>"
     findings = detector.scan(".env", [(1, line)])
     assert findings
     r = detector.remediate(findings[0])
@@ -662,7 +662,7 @@ SAMPLE_DIFF = textwrap.dedent("""\
     +++ b/.env
     @@ -0,0 +1,3 @@
     +DEBUG=true
-    +STRIPE_KEY=STRIPE_TEST_KEY_PLACEHOLDER
+    +STRIPE_KEY=<STRIPE-TEST-KEY>
     +NAME=Alice
     diff --git a/config.py b/config.py
     index 0000000..2222222 100644
@@ -691,7 +691,7 @@ def test_parse_diff_correct_line_numbers():
 def test_parse_diff_added_content():
     result = parse_diff(SAMPLE_DIFF)
     lines = [content for _, content in result[".env"]]
-    assert "STRIPE_KEY=STRIPE_TEST_KEY_PLACEHOLDER" in lines
+    assert "STRIPE_KEY=<STRIPE-TEST-KEY>" in lines
 
 
 def test_parse_diff_skips_removed_lines():
@@ -1355,7 +1355,7 @@ Expected: `Hook removed.`
 
 ```bash
 # Stage a file with a fake Stripe key pattern
-echo "STRIPE_KEY=STRIPE_TEST_KEY_PLACEHOLDER" > /tmp/test_secret.env
+echo "STRIPE_KEY=<STRIPE-TEST-KEY>" > /tmp/test_secret.env
 cd /Users/salescode/development/secret_watcher
 git add /tmp/test_secret.env 2>/dev/null || true
 
