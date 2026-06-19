@@ -22,7 +22,7 @@ from rich.table import Table
 from ..discovery import discoverer
 from ..export import export_findings
 from ..guard.ai_scan import get_api_key, run_ai_scan, set_api_key
-from ..guard.hook import find_git_root, install_hook, uninstall_hook
+from ..guard.hook import install_hook, uninstall_hook
 from ..guard.scanner import get_staged_lines, scan_staged
 from ..guard.threat import Severity
 from ..guard.ui import render_ai_key_hint, render_ai_offer, render_clean, render_findings

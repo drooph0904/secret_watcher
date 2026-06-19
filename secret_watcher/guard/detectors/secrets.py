@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
 
 from secret_watcher.guard.remediation import get_remediation
 from secret_watcher.guard.threat import Finding, Remediation, Severity
 from secret_watcher.security import mask_secret
 from secret_watcher.validators import entropy_validator, regex_validator
-from secret_watcher.validators.patterns import PATTERNS, Category
+from secret_watcher.validators.patterns import Category
 
 # Minimum combined confidence to surface a finding.
 _MIN_CONFIDENCE = 0.30
@@ -84,7 +83,7 @@ class SecretDetector:
                             line_number=line_num,
                             category=category,
                             severity=_severity(category, base_conf, True),
-                            masked_preview=mask_secret(candidate[:60]),
+                            masked_preview=mask_secret(candidate),
                             detector_name=self.name,
                         ))
 
