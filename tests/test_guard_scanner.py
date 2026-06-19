@@ -6,15 +6,16 @@ import pytest
 from secret_watcher.guard.scanner import parse_diff, scan_staged
 from secret_watcher.guard.detectors.secrets import SecretDetector
 
+_STRIPE = "sk_live_" + "abcdefghijklmnopqrstuvwx"
 
-SAMPLE_DIFF = textwrap.dedent("""\
+SAMPLE_DIFF = textwrap.dedent(f"""\
     diff --git a/.env b/.env
     index 0000000..1111111 100644
     --- /dev/null
     +++ b/.env
     @@ -0,0 +1,3 @@
     +DEBUG=true
-    +STRIPE_KEY=STRIPE_TEST_KEY_PLACEHOLDER
+    +STRIPE_KEY={_STRIPE}
     +NAME=Alice
     diff --git a/config.py b/config.py
     index 0000000..2222222 100644
@@ -43,7 +44,7 @@ def test_parse_diff_correct_line_numbers():
 def test_parse_diff_added_content():
     result = parse_diff(SAMPLE_DIFF)
     lines = [content for _, content in result[".env"]]
-    assert "STRIPE_KEY=STRIPE_TEST_KEY_PLACEHOLDER" in lines
+    assert any(_STRIPE in content for content in lines)
 
 
 def test_parse_diff_skips_removed_lines():

@@ -46,7 +46,7 @@ def test_ignores_fakes(value):
 
 
 def test_finding_has_masked_preview():
-    line = "STRIPE_KEY=STRIPE_TEST_KEY_PLACEHOLDER"
+    line = f"STRIPE_KEY={_STRIPE}"
     findings = detector.scan(".env", [(1, line)])
     assert findings
     assert "sk_live" in findings[0].masked_preview
@@ -55,13 +55,13 @@ def test_finding_has_masked_preview():
 
 
 def test_finding_severity_critical_for_stripe():
-    line = "KEY=STRIPE_TEST_KEY_PLACEHOLDER"
+    line = f"KEY={_STRIPE}"
     findings = detector.scan(".env", [(1, line)])
     assert findings[0].severity in (Severity.CRITICAL, Severity.HIGH)
 
 
 def test_remediate_returns_remediation():
-    line = "KEY=STRIPE_TEST_KEY_PLACEHOLDER"
+    line = f"KEY={_STRIPE}"
     findings = detector.scan(".env", [(1, line)])
     assert findings
     r = detector.remediate(findings[0])
