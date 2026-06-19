@@ -32,15 +32,21 @@ from .context import AppContext, build_context
 
 app = typer.Typer(
     add_completion=False,
+    rich_markup_mode="rich",
     help=(
-        "Open Source Secret Watcher — two tools in one:\n\n"
-        "[bold]1. Pre-commit guard[/bold] (secretwatch guard)\n"
-        "   Scans staged files before every git commit and blocks leaks before they happen.\n"
-        "   Works in any repo, any language. Install once per repo:\n\n"
-        "     secretwatch guard install\n\n"
-        "[bold]2. Public repo scanner[/bold] (secretwatch discover / scan)\n"
-        "   Discovers public GitHub repos and scans them for exposed secrets\n"
-        "   for responsible disclosure. Never stores or uses raw credentials."
+        "[bold]Open Source Secret Watcher[/bold] — two tools in one.\n\n"
+        "[bold cyan]── Pre-commit Guard ──────────────────────────────────────[/]\n"
+        "Blocks leaked secrets before they reach git. Works in any repo, any language.\n\n"
+        "  [green]secretwatch guard install[/]   → wire the hook into your current repo\n"
+        "  [green]secretwatch guard scan[/]      → run manually (the hook calls this)\n"
+        "  [green]secretwatch guard set-key[/]   → store OpenAI key for deeper AI scan\n\n"
+        "[bold cyan]── Public Repo Scanner ───────────────────────────────────[/]\n"
+        "Discovers public GitHub repos and scans them for exposed secrets (responsible disclosure).\n\n"
+        "  [green]secretwatch discover[/]        → find repos matching your keywords\n"
+        "  [green]secretwatch scan[/]            → scan queued repos with TruffleHog\n"
+        "  [green]secretwatch report[/]          → generate disclosure reports\n"
+        "  [green]secretwatch dashboard[/]       → live Rich dashboard\n"
+        "  [green]secretwatch stats[/]           → aggregate statistics"
     ),
 )
 console = Console()
@@ -105,7 +111,7 @@ def _run_discovery(ctx: AppContext, *, queue: bool) -> int:
     return added
 
 
-@app.command()
+@app.command(rich_help_panel="Public Repo Scanner")
 def discover(
     config: Optional[str] = _CONFIG_OPT,
     mock: bool = _MOCK_OPT,
@@ -121,7 +127,7 @@ def discover(
     _run_discovery(ctx, queue=queue)
 
 
-@app.command()
+@app.command(rich_help_panel="Public Repo Scanner")
 def scan(
     config: Optional[str] = _CONFIG_OPT,
     mock: bool = _MOCK_OPT,
@@ -174,7 +180,7 @@ def scan(
     )
 
 
-@app.command()
+@app.command(rich_help_panel="Public Repo Scanner")
 def report(
     config: Optional[str] = _CONFIG_OPT,
     mock: bool = _MOCK_OPT,
@@ -191,7 +197,7 @@ def report(
         console.print("[dim]No pending findings to report.[/]")
 
 
-@app.command()
+@app.command(rich_help_panel="Public Repo Scanner")
 def dashboard(
     config: Optional[str] = _CONFIG_OPT,
     mock: bool = _MOCK_OPT,
@@ -208,7 +214,7 @@ def dashboard(
         dash.run_live(ctx.session_factory, console=console)
 
 
-@app.command()
+@app.command(rich_help_panel="Public Repo Scanner")
 def export(
     target: str = typer.Argument("findings.csv", help="Output CSV path."),
     config: Optional[str] = _CONFIG_OPT,
@@ -230,7 +236,7 @@ def export(
     console.print(f"[green]Exported {rows} findings to {target}[/]")
 
 
-@app.command()
+@app.command(rich_help_panel="Public Repo Scanner")
 def stats(
     config: Optional[str] = _CONFIG_OPT,
     mock: bool = _MOCK_OPT,
