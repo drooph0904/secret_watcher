@@ -1,0 +1,7 @@
+- id: secretwatch-guard
+  name: Secret Watcher Guard
+  description: Scan staged files for leaked secrets and block the commit if any are found.
+  entry: secretwatch guard scan
+  language: python
+  stages: [pre-commit]
+  pass_filenames: false
