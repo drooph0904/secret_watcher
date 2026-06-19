@@ -1,0 +1,26 @@
+Subject: Potential exposed credential in your public repository {{ repo_full_name }}
+
+Hello {{ repo_owner }},
+
+I am a security researcher conducting responsible disclosure. While reviewing
+publicly available repositories, an automated scan flagged what appears to be an
+exposed credential in your public repository. I have NOT used, tested, or attempted
+to authenticate with this credential, and I never will — this notice is purely to
+help you remediate.
+
+  Repository:   {{ repo_url }}
+  File:         {{ file_path }}{% if line_number %} (line {{ line_number }}){% endif %}
+  Detected:     {{ detected_at }}
+  Category:     {{ category_label }}
+  Confidence:   {{ confidence }} ({{ risk_level | upper }} risk)
+  Reference:    {{ secret_preview }}   (masked — the full value is not stored)
+
+Recommended remediation:
+{% for step in remediation_steps %}  {{ loop.index }}. {{ step }}
+{% endfor %}
+If this is a false positive or an intentionally public test value, you can safely
+disregard this message.
+
+Regards,
+{{ reporter_name }}
+{{ reporter_contact }}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.superpowers/
+data/
+reports/
+findings.csv
+config.toml
+*.db

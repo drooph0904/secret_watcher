@@ -1,0 +1,40 @@
+# Responsible Disclosure: Potential Exposed Credential
+
+**Repository:** [{{ repo_full_name }}]({{ repo_url }})
+**Reported:** {{ detected_at }}
+**Severity:** {{ risk_level | upper }} (confidence {{ confidence }})
+
+## Summary
+
+An automated, read-only secret scan of this **public** repository flagged a string
+that matches the format of a **{{ category_label }}**. This report is provided for
+responsible disclosure and remediation only.
+
+> The reporter has **not** used, tested, or authenticated with this credential and
+> never will. Only a masked preview and a one-way hash were retained; the raw value
+> was not stored.
+
+## Finding
+
+| Field | Value |
+|-------|-------|
+| File | `{{ file_path }}`{% if line_number %} (line {{ line_number }}){% endif %} |
+| Commit | `{{ commit_hash or "n/a" }}` |
+| Category | {{ category_label }} |
+| Confidence | {{ confidence }} |
+| Risk level | {{ risk_level | upper }} (score {{ risk_score }}) |
+| Detection | {{ detection_source }} |
+| Masked reference | `{{ secret_preview }}` |
+
+## Recommended Remediation
+
+{% for step in remediation_steps %}{{ loop.index }}. {{ step }}
+{% endfor %}
+
+## Notes
+
+- If this is an intentionally public test key or a false positive, no action is needed.
+- Rotating the credential is recommended even if you believe it was never used, because
+  it has been publicly accessible.
+
+_Reported by {{ reporter_name }} ({{ reporter_contact }})._

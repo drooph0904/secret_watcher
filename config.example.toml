@@ -1,0 +1,64 @@
+# Open Source Secret Watcher — example configuration.
+# Copy to `config.toml` and edit. The GitHub token should be supplied via the
+# GITHUB_TOKEN environment variable (preferred) rather than committed here.
+
+[discovery]
+# Keywords used to build GitHub Search API queries.
+keywords = ["env", "config", "secret", "api_key", "credentials"]
+# Cap on how many candidate repositories a single `discover` run will collect.
+max_results = 50
+per_page = 30
+# "indexed" (recently indexed/updated) or "created" — sort axis for the search.
+sort = "updated"
+order = "desc"
+# Only consider repositories created within this many days (0 = no limit).
+created_within_days = 30
+# Incremental discovery: after the first run, find repos PUSHED since the last run
+# (regardless of creation date) instead of using the created_within_days window.
+# Don't delete the database between runs for this to work — the last-run timestamp
+# is stored there. The first run still uses created_within_days.
+incremental = false
+# Politeness floor (seconds) between paginated API calls.
+request_interval_seconds = 1.0
+
+[scanner]
+# Path to the TruffleHog v3 binary. "trufflehog" assumes it is on PATH.
+trufflehog_path = "trufflehog"
+max_concurrent_scans = 4
+scan_timeout_seconds = 900
+max_retries = 2
+retry_backoff_seconds = 5.0
+
+[entropy]
+# Minimum length before a token is considered for entropy analysis.
+min_length = 20
+# Shannon-entropy thresholds (bits/char) above which a string is "high entropy".
+base64_threshold = 4.0
+hex_threshold = 3.0
+
+[scoring]
+# Weights for the combined confidence score (must sum to ~1.0).
+regex_weight = 0.7
+entropy_weight = 0.3
+# Confidence floor below which a finding is dropped as a likely false positive.
+min_confidence = 0.3
+
+[database]
+url = "sqlite:///data/secretwatch.db"
+
+[reports]
+output_dir = "reports"
+# Contact name / org used in the disclosure email signature.
+reporter_name = "Security Researcher"
+reporter_contact = "security@example.com"
+
+[logging]
+level = "INFO"
+file = "data/secretwatch.log"
+
+[security]
+# DANGER: when true, the FULL raw secret is written to the findings.secret column
+# in plaintext (in addition to the masked preview + fingerprint). These are live
+# third-party credentials. Keep this false unless you are deliberately studying the
+# behaviour. Even when true, the tool never authenticates with or tests a credential.
+store_raw_secrets = false
